@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Doritos Traviesos - CECyT 08</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap');
+
+        :root {
+            --dorito: #FF6B00;
+            --dorito-light: #fff0e6;
+            --blue-tech: #00A8FF;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --pro-green: #10b981;
+            --con-red: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Open Sans', sans-serif; background: #ffffff; color: var(--text-main); line-height: 1.7; }
+
+        /* NAV BAR (ESTILO PREMIUM DEL LINK) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-badge {
+            background: var(--dorito);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        .logo-text h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: var(--dorito);
+        }
+
+        /* PORTADA ESTILO MONSELUCANOR-LAB */
+        .hero-section {
+            min-height: 100vh;
+            padding: 140px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-content .materia-tag {
+            display: inline-block;
+            background: var(--dorito-light);
+            color: var(--dorito);
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            line-height: 1.15;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .hero-content h1 span.highlight {
+            color: var(--dorito);
+        }
+        .hero-content h1 span.sub-title {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--blue-tech);
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        .hero-content .descripcion {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        /* CAJA DE DATOS ESCOLARES (PORTADA) */
+        .portada-datos-box {
+            background: var(--bg-light);
+            border-left: 5px solid var(--dorito);
+            padding: 25px;
+            border-radius: 4px 16px 16px 4px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+        .portada-datos-box .info-line {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+        .portada-datos-box .info-line strong {
+            color: #0f172a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .portada-integrantes {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .portada-integrantes p {
+            font-size: 0.9rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: var(--dorito);
+            color: white;
+            box-shadow: 0 4px 14px rgba(255, 107, 0, 0.3);
+        }
+        .btn-primary:hover {
+            background: #e05e00;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+        }
+        .btn-secondary:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+        
+        /* IMAGEN DE LA PORTADA */
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        /* SECCIONES DE CONTENIDO */
+        section.content-section {
+            padding: 100px 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .section-header {
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+        }
+        .section-header .category {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--blue-tech);
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        /* INTRODUCCIÓN */
+        .intro-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            padding: 50px;
+            border-radius: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .intro-container p {
+            font-size: 1.15rem;
+            color: #334155;
+            text-align: justify;
+        }
+
+        /* GRID DE TARJETAS (PROS Y CONTRAS) */
+        .items-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .item-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(15, 23, 42, 0.06);
+        }
+        .item-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .item-body {
+            padding: 30px;
+        }
+        .item-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .pro-tag { color: var(--pro-green); }
+        .con-tag { color: var(--con-red); }
+        .item-body h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .item-body p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* REFLEXIÓN */
+        .reflexion-box {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+        }
+        .reflexion-box h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--dorito);
+        }
+        .reflexion-box p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+
+        /* FUENTES CONSULTADAS */
+        .fuentes-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .fuentes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .fuentes-list li a {
+            display: inline-flex;
+            align-items: center;
+            color: var(--blue-tech);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+        .fuentes-list li a:hover {
+            color: var(--dorito);
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 20px;
+            border-top: 1px solid #1e293b;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+        }
+        .footer-brand h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dorito);
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .footer-info p {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .footer-info strong {
+            color: white;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 968px) {
+            .hero-section { grid-template-columns: 1fr; text-align: center; padding-top: 120px; gap: 50px; }
+            .portada-datos-box { text-align: left; }
+            .hero-buttons { justify-content: center; }
+            .intro-container { grid-template-columns: 1fr; padding: 30px; }
+            .footer-container { flex-direction: column; text-align: center; align-items: center; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN SUPERIOR TRANSPARENTE -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="logo-badge">DT</div>
+                <div class="logo-text">
+                    <h4>Los Doritos Traviesos</h4>
+                    <p>CECyT 08 — Chiapas</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#introduccion">Introducción</a>
+                <a href="#ventajas">Ventajas</a>
+                <a href="#desventajas">Desventajas</a>
+                <a href="#reflexion">Reflexión</a>
+                <a href="#fuentes">Fuentes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN DE PORTADA OFICIAL (HERO SPLIT) -->
+        <section class="hero-section" id="inicio">
+            <div class="hero-content">
+                <span class="materia-tag">Cultura Digital II</span>
+                <h1>
+                    Pros y Contras de la <span class="highlight">Tecnología</span>
+                    <span class="sub-title">En la vida cotidiana</span>
+                </h1>
+                <p class="descripcion">
+                    Un informe web crítico y estructurado que evalúa el impacto de los dispositivos digitales en nuestro entorno estudiantil y social.
+                </p>
+                
+                <!-- DATOS FORMALES DE LA PORTADA -->
+                <div class="portada-datos-box">
+                    <div class="info-line"><strong>Plantel:</strong> Colegio CECyT 08 La Trinitaria</div>
+                    <div class="info-line"><strong>Semestre y Grupo:</strong> 2° Semestre, Grupo C &nbsp;|&nbsp; <strong>Parcial:</strong> 2</div>
+                    <div class="info-line"><strong>Fecha:</strong> Miércoles 13 de Mayo, 2026</div>
+                    <div class="portada-integrantes">
+                        <div class="info-line" style="margin-bottom: 5px;"><strong>Equipo de Trabajo:</strong></div>
+                        <p>Miguel Ángel Rodríguez Aguilar &nbsp;|&nbsp; Mauricio Ramírez Felipe</p>
+                        <p>Fernando Olivares Morales &nbsp;|&nbsp; Ángel Rodolfo Albores</p>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#ventajas" class="btn btn-primary">Analizar Ventajas</a>
+                    <a href="#desventajas" class="btn btn-secondary">Ver Desventajas</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Dashboard e interfaz digital moderna">
+            </div>
+        </section>
+
+        <!-- SECCIÓN INTRODUCCIÓN -->
+        <section class="content-section" id="introduccion">
+            <div class="section-header">
+                <p class="category">Contexto</p>
+                <h2>Introducción al informe</h2>
+            </div>
+            <div class="intro-container">
+                <p>
+                    La tecnología cotidiana se refiere al conjunto de herramientas y dispositivos digitales, como celulares y computadoras de uso común, que empleamos diariamente para facilitar nuestra vida y optimizar tiempos.
+                </p>
+                <p>
+                    Actualmente, estas innovaciones han transformado de raíz la forma en la que estudiamos dentro del plantel del CECyT 08, agilizando el acceso a plataformas escolares y redefiniendo por completo los canales de comunicación con nuestros amigos, compañeros de equipo y familiares. El propósito de este informe web es evaluar críticamente los dos lados de esta moneda tecnológica.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN VENTAJAS -->
+        <section class="content-section" id="ventajas">
+            <div class="section-header">
+                <p class="category">Beneficios</p>
+                <h2>Ventajas de la tecnología cotidiana</h2>
+            </div>
+            <div class="items-grid">
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Conocimiento">
+                    <div class="item-body">
+                        <span class="item-tag pro-tag">Pro 01</span>
+                        <h3>Información al Instante</h3>
+                        <p>Podemos investigar tareas del plantel en segundos usando motores de búsqueda como Google en lugar de invertir horas buscando información en libros físicos.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Comunicación">
+                    <div class="item-body">
+                        <span class="item-tag pro-tag">Pro 02</span>
+                        <h3>Comunicación Rápida</h3>
+                        <p>Usamos aplicaciones como WhatsApp para ponernos de acuerdo rápidamente con el equipo "Los Doritos Traviesos" y avanzar sin necesidad de salir de casa.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/4050312/pexels-photo-4050312.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Educación">
+                    <div class="item-body">
+                        <span class="item-tag pro-tag">Pro 03</span>
+                        <h3>Clases en Línea</h3>
+                        <p>Las plataformas como Classroom nos facilitan el envío y recepción de trabajos académicos de forma ordenada, aunque no estemos físicamente en el salón de clases.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/356040/pexels-photo-356040.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Salud">
+                    <div class="item-body">
+                        <span class="item-tag pro-tag">Pro 04</span>
+                        <h3>Salud Digital</h3>
+                        <p>Existen aplicaciones inteligentes dedicadas a medir nuestros pasos diarios, calorías y entrenamientos, lo cual nos ayuda a mantener una mejor condición física.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/256381/pexels-photo-256381.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Eficiencia">
+                    <div class="item-body">
+                        <span class="item-tag pro-tag">Pro 05</span>
+                        <h3>Entretenimiento</h3>
+                        <p>Podemos consumir material didáctico, tutoriales de programación o videos educativos en YouTube que explican de manera muy sencilla temas escolares difíciles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DESVENTAJAS -->
+        <section class="content-section" id="desventajas">
+            <div class="section-header">
+                <p class="category">Riesgos</p>
+                <h2>Desventajas de la tecnología cotidiana</h2>
+            </div>
+            <div class="items-grid">
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/226172/pexels-photo-226172.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Adicción">
+                    <div class="item-body">
+                        <span class="item-tag con-tag">Contra 01</span>
+                        <h3>Adicción al Celular</h3>
+                        <p>A veces pasamos tanto tiempo enganchados en las redes sociales que terminamos descuidando nuestras valiosas horas de sueño y el tiempo de estudio diario.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Privacidad">
+                    <div class="item-body">
+                        <span class="item-tag con-tag">Contra 02</span>
+                        <h3>Falta de Privacidad</h3>
+                        <p>Si no configuramos bien nuestras cuentas, personas extrañas pueden husmear en nuestras fotos o vulnerar la seguridad de nuestra información personal en internet.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/3316918/pexels-photo-3316918.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dependencia">
+                    <div class="item-body">
+                        <span class="item-tag con-tag">Contra 03</span>
+                        <h3>Ciberbullying</h3>
+                        <p>Los entornos de la red facilitan que algunas personas molesten, acosen o difamen a otros estudiantes de forma anónima valiéndose del escudo de las pantallas.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Absorción">
+                    <div class="item-body">
+                        <span class="item-tag con-tag">Contra 04</span>
+                        <h3>Sedentarismo</h3>
+                        <p>Por pasar demasiadas horas consecutivas frente a la computadora, dejamos de lado el ejercicio de campo, impactando negativamente en nuestra postura y salud física general.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <img src="https://images.pexels.com/photos/1105189/pexels-photo-1105189.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Aislamiento">
+                    <div class="item-body">
+                        <span class="item-tag con-tag">Contra 05</span>
+                        <h3>Información Falsa</h3>
+                        <p>En internet circulan millones de noticias falsas (Fake News) que desinforman a la comunidad escolar si no se revisan críticamente las fuentes institucionales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN REFLEXIÓN -->
+        <section class="content-section" id="reflexion">
+            <div class="reflexion-box">
+                <h2>Reflexión de Los Doritos Traviesos</h2>
+                <p>
+                    "En este proyecto nos hemos dado cuenta de qué tan importante es la tecnología, así como sus ventajas y desventajas. La era tecnológica que estamos viviendo en estos momentos es mucho mejor de lo que pensamos: nos ayuda a facilitar trabajos de la escuela, de oficinas e incluso apoya a quienes programan. Sin embargo, aunque es una gran herramienta, si no nos cuidamos puede volvernos flojos y desconectarnos de lo que realmente debemos hacer. A veces parece que nos importa más lo que piensen unos desconocidos en las redes sociales que nuestra propia familia. Si no nos ponemos un límite, terminaremos perdiendo nuestra privacidad e incluso nuestra salud mental."
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN FUENTES -->
+        <section class="content-section" id="fuentes">
+            <div class="section-header">
+                <p class="category">Bibliografía</p>
+                <h2>Fuentes consultadas</h2>
+            </div>
+            <div class="fuentes-container">
+                <ul class="fuentes-list">
+                    <li><a href="https://www.scielo.org.mx/" target="_blank">Scielo México — Repositorio de Investigación Científica</a></li>
+                    <li><a href="https://www.iebschool.com/" target="_blank">IEB School — Escuela de Negocios e Innovación Digital</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA PREMIUM -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>LOS DORITOS TRAVIESOS</h2>
+                <p>CECyT 08 La Trinitaria, Chiapas</p>
+                <p style="margin-top: 15px; font-size: 0.85rem; color: #64748b;">Ciclo Escolar: 2025 - 2026</p>
+            </div>
+            <div class="footer-info">
+                <p><strong>Materia:</strong> Cultura Digital II</p>
+                <p><strong>Docente Evaluador:</strong> José Ángel Lucanor Vásquez</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
